@@ -1,0 +1,146 @@
+{
+    "name": "Nt_ntdxCompLib_SarvamVoiceAssistant",
+    "label": "Sarvam Voice Assistant",
+    "description": "Voice and chat booking assistant using Sarvam speech with a Pega GenAI agent",
+    "organization": "Nt",
+    "version": "0.0.1",
+    "library": "ntdxCompLib",
+    "componentKey": "Nt_ntdxCompLib_SarvamVoiceAssistant",
+    "type": "Widget",
+    "subtype": "PAGE",
+    "subtypeLabel": "PAGE",
+    "icon": "OneColumnPage.svg",
+    "properties": [
+        {
+            "label": "Agent",
+            "format": "GROUP",
+            "properties": [
+                {
+                    "name": "agentID",
+                    "label": "Agent ID",
+                    "format": "TEXT",
+                    "required": true,
+                    "description": "The agent's pxInsName (not the pzInsKey), for example MYORG-MYAPP-UIPAGES!BOOKINGAGENT"
+                },
+                {
+                    "name": "stepDataPage",
+                    "label": "Step data page",
+                    "format": "TEXT",
+                    "defaultValue": "D_BookingCurrentStep",
+                    "description": "Page data page with a CaseID parameter that returns CurrentStep (the case's current flow action) and optionally CaseStatus (pyStatusWork; a Resolved status ends the session and returns to the start screen). Called after every agent reply once a case ID is known; its answer moves the step tracker. Leave blank to use the agent's currentStep only"
+                },
+                {
+                    "name": "stepsDataPage",
+                    "label": "Steps data page",
+                    "format": "TEXT",
+                    "defaultValue": "D_BookingSteps",
+                    "description": "List data page returning the tracker steps in order, one row each with StepName (or pyLabel). Called once on load. The tracker is hidden when this is blank, fails or returns no rows"
+                },
+                {
+                    "name": "assistantName",
+                    "label": "Assistant name",
+                    "format": "TEXT",
+                    "defaultValue": "Volly",
+                    "description": "Used when no Sarvam speaker is in use. With Sarvam, the assistant is named after the speaker (e.g. aditya shows as Aditya)"
+                },
+                {
+                    "name": "welcomeHeading",
+                    "label": "Welcome heading",
+                    "format": "TEXT",
+                    "defaultValue": "Welcome to your booking assistant",
+                    "description": "Heading on the start screen, shown until the agent creates a case"
+                },
+                {
+                    "name": "welcomeMessage",
+                    "label": "Welcome message",
+                    "format": "TEXT",
+                    "description": "Spoken first. Leave blank to use the agent's own welcome message"
+                },
+                {
+                    "name": "enableChat",
+                    "label": "Allow text chat",
+                    "format": "BOOLEAN",
+                    "defaultValue": true
+                }
+            ]
+        },
+        {
+            "label": "Voice",
+            "format": "GROUP",
+            "properties": [
+                {
+                    "name": "sarvamConfigDataPage",
+                    "label": "Sarvam config data page",
+                    "format": "TEXT",
+                    "defaultValue": "D_SarvamConfig",
+                    "description": "INTERNAL DEMO ONLY. Page data page, called with Mode=Component, returning APIKey (optional STTModel, TTSModel, Speaker, LanguageCode, Pace). The key is visible in the browser. Blank or no key uses the browser voice"
+                },
+                {
+                    "name": "sarvamSpeaker",
+                    "label": "Sarvam speaker",
+                    "format": "TEXT",
+                    "description": "Sarvam voice, e.g. shubh or priya for bulbul:v3. Blank uses the data page's Speaker, then shubh"
+                },
+                {
+                    "name": "speechLanguage",
+                    "label": "Speech language",
+                    "format": "TEXT",
+                    "description": "Language for Sarvam and the browser, e.g. en-IN or hi-IN",
+                    "defaultValue": "en-IN"
+                }
+            ]
+        },
+        {
+            "label": "Appearance",
+            "format": "GROUP",
+            "properties": [
+                {
+                    "name": "brandColor",
+                    "label": "Brand colour",
+                    "format": "TEXT",
+                    "description": "A CSS colour such as #0b6bcb. Leave blank for the default warm palette"
+                },
+                {
+                    "name": "heroImages",
+                    "label": "Hero images",
+                    "format": "TEXT",
+                    "description": "Comma-separated binary file keys (e.g. WEBWB!PZCHATGPT!PNG) or https URLs, each optionally followed by |Title|Subtitle"
+                },
+                {
+                    "name": "consentText",
+                    "label": "Consent text",
+                    "format": "TEXT",
+                    "defaultValue": "Voice audio and messages are processed by AI services and may be saved as a transcript.",
+                    "description": "Shown under the voice and chat choices. Adapt it to your own privacy notice"
+                }
+            ]
+        },
+        {
+            "label": "Conditions",
+            "format": "GROUP",
+            "properties": [
+                {
+                    "name": "visibility",
+                    "label": "Visibility",
+                    "format": "VISIBILITY"
+                }
+            ]
+        },
+        {
+            "format": "LABEL",
+            "label": "About",
+            "name": "PegaAboutLabel",
+            "variant": "h3"
+        },
+        {
+            "format": "LABEL",
+            "label": "Nt_CompLib 1.0.0, Sat Dec 26 2026, 26.1.2-109986",
+            "name": "PegaAboutData",
+            "variant": "primary"
+        }
+    ],
+    "defaultConfig": {},
+    "buildDate": "2026-12-26T11:41:19.435Z",
+    "infinityVersion": "26.1.2-109986",
+    "packageCosmosVersion": "9.5.5-8"
+}

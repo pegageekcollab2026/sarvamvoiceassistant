@@ -16,6 +16,14 @@ automation.
 > **The idea:** Voice should not just be another way to interact with an
 > application. It should become a way to get things done.
 
+> ⚠️ **Internal demos only for now.** The component currently connects to
+> Sarvam directly from the browser, so the Sarvam API key is visible to
+> anyone who can open the page. Add a server-side relay before using it in
+> production. See the [component guide](docs/COMPONENT.md).
+
+This is an independent project. It is not made, endorsed or supported by
+Pegasystems or Sarvam.
+
 ## Why VoiceFlow?
 
 Many voice assistants can answer questions, but customers often need to
@@ -128,24 +136,18 @@ not expose long-lived API keys in browser code.
 
 ## Repository structure
 
-The structure below is a suggested layout. Adjust it to match the actual
-files in this repository.
-
 ``` text
 .
 ├── src/
 │   └── components/
-│       └── PegaVoiceAssistant/
-│           ├── PegaVoiceAssistant.tsx
-│           ├── components/
-│           ├── hooks/
-│           ├── services/
-│           └── types/
+│       ├── Nt_ntdxCompLib_SarvamVoiceAssistant/   the component and its tests
+│       └── shared/
 ├── docs/
-│   ├── architecture.md
-│   └── screenshots/
-├── .env.example
-├── README.md
+│   └── COMPONENT.md                               setup, settings, data pages
+├── .storybook/
+├── tasks.config.example.json                      copy to tasks.config.json
+├── LICENSE
+├── NOTICE.md
 └── package.json
 ```
 
@@ -175,26 +177,21 @@ npm install
 
 ### 3. Configure API access
 
-Configure the Sarvam API credentials using your approved secure
-configuration.
+The component reads the Sarvam key from a Pega data page
+(`D_SarvamConfig` by default). Leave that setting blank to use the
+browser's own speech features instead. Never commit API keys, access
+tokens or production secrets.
 
-For local development, use environment variables or a secure backend
-proxy as appropriate for the implementation. Never commit API keys,
-access tokens or production secrets.
+Copy `tasks.config.example.json` to `tasks.config.json` and set your Pega
+server. Git ignores that file.
 
-An example configuration file may be added as `.env.example` with
-placeholder values only.
-
-### 4. Build the component
-
-Use the scripts defined in `package.json`. For example:
+### 4. Try and check the component
 
 ``` bash
-npm run build
+npm run startStorybook   # runs with a fake agent, no Pega server needed
+npm test
+npm run lint
 ```
-
-The exact build and packaging commands depend on the DX component
-project template and Pega SDK version used by this repository.
 
 ### 5. Publish and configure in Pega
 
@@ -223,8 +220,8 @@ Typical configuration concerns include:
 -   Required fields and confirmation rules.
 -   Error handling and session timeouts.
 
-Add the actual property names and configuration examples here as the
-component implementation stabilises.
+The property names, data pages and agent reply format are in the
+[component guide](docs/COMPONENT.md).
 
 ## Security and responsible use
 
@@ -284,4 +281,6 @@ issue to discuss significant changes before submitting a pull request.
 
 ## License
 
-To be updated
+The original code is under the [MIT License](LICENSE). Files from Pega's
+project template and the Pega packages have their own terms, which limit
+them to use with Pega software. See [NOTICE.md](NOTICE.md).
