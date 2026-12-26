@@ -258,7 +258,7 @@ The property names, data pages and agent reply format are in the
 Add your demo video, hosted application link and screenshots here when
 available.
 
--   **Demo video:** *Coming soon*
+-   **Demo video:** *[Demo Video](https://drive.google.com/file/d/16wi4_1PBYbyP2tFiSHY-_EjV3KnlXu4N/view?usp=drive_link)*
 -   **Live application:** *Coming soon*
 -   **Screenshots:** See `docs/screenshots/` when populated.
 
