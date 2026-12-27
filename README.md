@@ -258,9 +258,10 @@ The property names, data pages and agent reply format are in the
 Add your demo video, hosted application link and screenshots here when
 available.
 
--   **Demo video:** *[Demo Video](https://drive.google.com/file/d/16wi4_1PBYbyP2tFiSHY-_EjV3KnlXu4N/view?usp=drive_link)*
--   **Live application:** *Coming soon*
+-   **Demo video:** *[Demo Video](https://drive.google.com/file/d/1LzOYawGrk4O3peDX3sAwsB0fhD8aRtBc/view?usp=sharing)*
+-   **Live application:** *[Live Application](https://wam7lly3.pegace.net/prweb/PRWebLDAP1)*
 -   **Screenshots:** See `docs/screenshots/` when populated.
+-   Please drop me an email at pegageekcollab@gmail.com if you want to access the live application with Sarvam STT and TTS as we have limited credits. Currently its running with Java voice api with browser voice support.
 
 ## Built for the Sarvam AI Hackathon
 
