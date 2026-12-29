@@ -117,7 +117,8 @@ The exact API invocation pattern and credential handling should follow the curre
 .
 ├── src/
 │   └── components/
-│       ├── Nt_ntdxCompLib_SarvamVoiceAssistant/   the component and its tests
+│       ├── Nt_CompLib_SarvamVoiceAssistant/       the component and its tests
+│       ├── Nt_ntdxCompLib_SarvamVoiceAssistant/   earlier version
 │       └── shared/
 ├── docs/
 │   └── COMPONENT.md                               setup, settings, data pages

@@ -9,6 +9,7 @@ A Constellation DX component that lets people talk or type to a Pega GenAI agent
 ## Features
 
 - Voice conversation: users can interrupt the assistant while it speaks
+- Conversations in English, Hindi or Telugu, chosen on the start screen
 - Text chat, with an automatic switch to chat if the microphone is blocked
 - Step tracker and a list of captured details, kept in step with the case
 - Closes the session with a confirmation when the case is resolved
@@ -42,15 +43,15 @@ A Constellation DX component that lets people talk or type to a Pega GenAI agent
 | Step data page | `D_BookingCurrentStep` | Reports the case's current step |
 | Steps data page | `D_BookingSteps` | Lists the tracker's steps |
 | Assistant name | `Volly` | Used when no Sarvam speaker is in use |
-| Welcome heading | Welcome to your booking assistant | Heading on the start screen |
 | Welcome message | the agent's own | Spoken or shown first |
 | Allow text chat | on | Offers chat as well as voice |
 | Sarvam config data page | `D_SarvamConfig` | Supplies the Sarvam key and voice options. Blank uses the browser voice |
 | Sarvam speaker | from the data page, then `shubh` | Sarvam voice |
-| Speech language | `en-IN` | Language for Sarvam and the browser |
+| Default language | English (`en-IN`) | Language selected at first. Users can pick another before a conversation starts |
 | Brand colour | warm palette | Any CSS colour |
 | Hero images | none | Comma-separated binary file keys or https URLs, each with optional `\|Title\|Subtitle` |
-| Consent text | a short AI notice | Shown under the voice and chat choices |
+| Consent text | none | Shown under the voice and chat choices |
+| Hide portal header and account button | off | For self-service portals with anonymous access. Hides them while the component is shown |
 
 ## Data pages
 
@@ -59,7 +60,7 @@ Create these in your application, or blank the matching setting.
 | Data page | Type | Parameters | Returns |
 | --- | --- | --- | --- |
 | `D_BookingSteps` | List | none | One row per step, in order, with `StepName` (or `pyLabel`) |
-| `D_BookingCurrentStep` | Page | `CaseID` | `CurrentStep`, and optionally `CaseStatus`. A status starting with `Resolved` ends the session |
+| `D_BookingCurrentStep` | Page | `CaseID` | `CurrentStep`, and optionally `CaseStatus`. A status starting with `Resolved` ends the session. Can also return `CapturedFields`, a list of rows with `Label` and `Value` (or `pyName` and `pyValue`), which replaces the details from the agent |
 | `D_SarvamConfig` | Page | `Mode` (always `Component`) | `APIKey`, and optionally `STTModel`, `TTSModel`, `Speaker`, `LanguageCode`, `Pace` (0.5 to 2) |
 
 ## Agent replies
@@ -97,7 +98,7 @@ Set **Consent text** to match your own privacy notice.
 | `npm test` | Run the tests |
 | `npm run lint` | Check the code |
 
-The component is in `src/components/Nt_ntdxCompLib_SarvamVoiceAssistant`.
+This guide describes `src/components/Nt_CompLib_SarvamVoiceAssistant`. The earlier version, in `src/components/Nt_ntdxCompLib_SarvamVoiceAssistant`, has no language picker or portal setting.
 
 ## License
 
