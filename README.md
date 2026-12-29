@@ -129,6 +129,13 @@ Below are demo video, hosted application link details
 -   **Demo video:** *[Demo Video](https://drive.google.com/file/d/1LzOYawGrk4O3peDX3sAwsB0fhD8aRtBc/view?usp=sharing)*
 -   **Live application:** *[Live Application](https://wam7lly3.pegace.net/prweb/PRWebLDAP1)*
 
+## Steps to access the live link
+
+- Access the live link without any need of credentials.
+- Once the page loads click on the mic button and speak with assistant to perform the booking.
+- Please make sure to put on Headset/EarPods for best experience (To avoid echos and other noises)
+
+
 ## Built for the Sarvam AI Hackathon
 
 This project uses Sarvam AI speech capabilities, including:
