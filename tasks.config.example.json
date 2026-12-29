@@ -37,9 +37,9 @@
         "archiveRulesetVersion": "01-01-01"
     },
     "component": {
-        "library": "ntdxCompLib",
+        "library": "CompLib",
         "type": "",
-        "version": "0.0.1",
+        "version": "1.0.0",
         "subtype": "",
         "description": "",
         "icon": ""

@@ -98,7 +98,7 @@ Set **Consent text** to match your own privacy notice.
 | `npm test` | Run the tests |
 | `npm run lint` | Check the code |
 
-This guide describes `src/components/Nt_CompLib_SarvamVoiceAssistant`. The earlier version, in `src/components/Nt_ntdxCompLib_SarvamVoiceAssistant`, has no language picker or portal setting.
+The component is in `src/components/Nt_CompLib_SarvamVoiceAssistant`.
 
 ## License
 
