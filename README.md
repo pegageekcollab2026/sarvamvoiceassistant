@@ -24,7 +24,7 @@ VoiceFlow aims to bridge that gap:
 -   Use Pega GenAI Agents and workflows to execute business tasks.
 -   Receive spoken updates and clear task-status feedback.
 
-## Current proof of concept
+## Current Use Case Implementation
 
 The initial implementation builds on a custom **Pega Constellation React DX component** integrated with Sarvam Saaras and Bulbul APIs.
 
@@ -32,29 +32,12 @@ The component has been published in Pega and used in a holiday-booking applicati
 
 The hackathon direction is to evolve this foundation into a reusable voice assistant that can be configured for multiple business domains.
 
-## Example use cases
+## Other applicable use cases
 
-  -----------------------------------------------------------------------
-  Domain                  Example voice           Pega outcome
-                          interaction             
-  ----------------------- ----------------------- -----------------------
-  Travel and holidays     Plan a family holiday   Start and progress a
-                          and provide traveller   holiday-booking
-                          details                 workflow
+ - Insurance claims : Report an incident and Capture claim details to describe what happened and initiate a claim
+ - Appointments : Book, reschedule or cancel an appointment scheduling
 
-  Insurance claims        Report an incident and  Capture claim details
-                          describe what happened  and initiate a claim
-
-  Appointments            Book, reschedule or     Execute the relevant
-                          cancel an appointment   scheduling workflow
-
-  Customer service        Ask about a complaint   Retrieve case
-                          or raise a service      information or create a
-                          request                 service case
-  -----------------------------------------------------------------------
-
-These are target scenarios; availability depends on the business
-application, configured Agent tools and workflows.
+These are target scenarios; availability depends on the business application, configured Agent tools and workflows.
 
 ## How it works
 
