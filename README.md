@@ -128,73 +128,6 @@ The exact API invocation pattern and credential handling should follow the curre
 └── package.json
 ```
 
-## Getting started
-
-### Prerequisites
-
--   Access to a Pega Infinity environment with a Constellation application.
--   A compatible Pega Constellation DX component development setup.
--   Sarvam AI API access for the Saaras and Bulbul services used by your implementation.
--   Node.js and npm versions supported by the DX component build tooling.
-
-### 1. Clone the repository
-
-``` bash
-git clone https://github.com/pegageekcollab2026/sarvamvoiceassistant.git
-```
-
-### 2. Install dependencies
-
-``` bash
-npm install
-```
-
-### 3. Configure API access
-
-The component reads the Sarvam key from a Pega data page (`D_SarvamConfig` by default). Leave that setting blank to use the browser's own speech features instead.
-
-### 4. Try and check the component
-
-``` bash
-npm run startStorybook   # runs with a fake agent, no Pega server needed
-npm test
-npm run lint
-```
-
-### 5. Publish and configure in Pega
-
-1.  Build the DX component using the supported Pega DX component tooling.
-2.  Published/imported the component into the target Pega environment using the applicable Constellation component deployment process.
-3.  Added the component to the relevant Constellation view.
-4.  Configured the application-specific Pega Agent and workflow.
-5.  Configured Sarvam connectivity and verify microphone permissions, STT transcription and TTS playback.
-
-## Configuration
-
-The component is intended to be reusable across applications. Business-specific behaviour should be configured through the Pega application, Agent instructions, data model and workflows rather than hard-coded into the voice UI.
-
-Typical configuration concerns include:
-
--   Supported language and voice.
--   Sarvam STT/TTS model and API settings.
--   Pega application and service endpoints.
--   Agent capabilities and permitted business actions.
--   Required fields and confirmation rules.
--   Error handling and session timeouts.
-
-The property names, data pages and agent reply format are in the
-[component guide](docs/COMPONENT.md).
-
-## Security and responsible use
-
--   Kept API keys and long-lived credentials out of browser bundles and source control.
--   Authenticated users through the host Pega application. It's still anonymous for hackathon purpose.
--   Resolved customer identity and permissions on the trusted Pega side.
--   Validated all business actions in Pega; did not rely on transcript text as proof of identity or authorisation.
--   Requires explicit confirmation for consequential actions such as submitting claims or making bookings.
--   Avoided logging sensitive voice transcripts unless required and approved.
--   Applied appropriate data-retention, consent and privacy policies.
-
 ## Roadmap
 
 -   [x] Build a custom Pega Constellation voice component using Sarvam Saaras and Bulbul.
@@ -212,7 +145,6 @@ Below are demo video, hosted application link details
 
 -   **Demo video:** *[Demo Video](https://drive.google.com/file/d/1LzOYawGrk4O3peDX3sAwsB0fhD8aRtBc/view?usp=sharing)*
 -   **Live application:** *[Live Application](https://wam7lly3.pegace.net/prweb/PRWebLDAP1)*
--   Please drop me an email at pegageekcollab@gmail.com if you want to access the live application with Sarvam STT and TTS as we have limited credits. Currently its running with Java voice api with browser voice support.
 
 ## Built for the Sarvam AI Hackathon
 
